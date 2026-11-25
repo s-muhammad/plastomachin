@@ -23,6 +23,12 @@ import {
     SourceEditing,
     Strikethrough,
     Underline,
+    Table,
+    TableToolbar,
+    TableProperties,
+    TableCellProperties,
+    TableColumnResize,
+    TableCaption,
 } from 'ckeditor5';
 import fa from 'ckeditor5/translations/fa.js';
 import 'ckeditor5/ckeditor5.css';
@@ -53,6 +59,13 @@ const editorConfig = {
         ImageTextAlternative,
         ImageInsert,
         SourceEditing,
+        SourceEditing,
+        Table,
+        TableToolbar,
+        TableProperties,
+        TableCellProperties,
+        TableColumnResize,
+        TableCaption,
     ],
     language: {
         ui: 'fa',
@@ -80,6 +93,7 @@ const editorConfig = {
         'link',
         'blockQuote',
         'insertImage',
+        'insertTable',
         '|',
         'sourceEditing',
     ],
@@ -117,6 +131,17 @@ const editorConfig = {
             { name: 'resizeImage:original', value: null, label: 'اندازه‌ی اصلی' },
             { name: 'resizeImage:50', value: '50', label: '۵۰٪' },
             { name: 'resizeImage:75', value: '75', label: '۷۵٪' },
+        ],
+    },
+    table: {
+        contentToolbar: [
+            'tableColumn',
+            'tableRow',
+            'mergeTableCells',
+            '|',
+            'tableProperties',
+            'tableCellProperties',
+            'toggleTableCaption',
         ],
     },
 };

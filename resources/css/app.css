@@ -128,6 +128,26 @@ body {
     .rich-text figcaption {
         @apply mt-2 text-center text-xs text-slate-500;
     }
+        .rich-text figure.table {
+        @apply my-6 overflow-x-auto;
+    }
+
+    .rich-text table {
+        @apply w-full min-w-[32rem] border-collapse text-sm;
+    }
+
+    .rich-text th,
+    .rich-text td {
+        @apply border border-slate-200 px-4 py-3 text-start align-top;
+    }
+
+    .rich-text th {
+        @apply bg-cream font-bold text-navy;
+    }
+
+    .rich-text tbody tr:nth-child(even) {
+        @apply bg-slate-50/60;
+    }
 }
 
 /* Public accordion */
@@ -238,4 +258,24 @@ body {
     border-inline-start-color: var(--color-brand);
     background: var(--color-cream);
 }
+.ck-content figure.table {
+    margin: 1.5rem 0;
+}
 
+.ck-content table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.ck-content th,
+.ck-content td {
+    border: 1px solid #e2e8f0;
+    padding: 0.75rem 1rem;
+    text-align: start;
+}
+
+.ck-content th {
+    background: var(--color-cream);
+    font-weight: 700;
+    color: var(--color-navy);
+}
