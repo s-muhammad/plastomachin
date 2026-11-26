@@ -6,7 +6,7 @@ jobs:
     steps:
       - run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.SERVER_SSH_KEY }}" > ~/.ssh/id_deploy
+          echo "${{ secrets.SERVER_SSH_KEY }}" | base64 -d > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -T 15 -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts
           ssh -i ~/.ssh/id_deploy -fN -o ExitOnForwardFailure=yes -o ConnectTimeout=20 \
