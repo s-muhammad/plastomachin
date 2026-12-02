@@ -128,9 +128,6 @@ body {
     .rich-text figcaption {
         @apply mt-2 text-center text-xs text-slate-500;
     }
-        .rich-text figure.table {
-        @apply my-6 overflow-x-auto;
-    }
 
     .rich-text table {
         @apply w-full min-w-[32rem] border-collapse text-sm;
@@ -150,6 +147,12 @@ body {
     }
 }
 
+    .rich-text figure.table {
+        display: block;
+        max-width: 100%;
+        margin-block: 1.5rem;
+        overflow-x: auto;
+    }
 /* Public accordion */
 .faq-item {
     @apply border-b border-slate-200 last:border-0;

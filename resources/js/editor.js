@@ -20,6 +20,7 @@ import {
     Paragraph,
     PasteFromOffice,
     RemoveFormat,
+    SimpleUploadAdapter,
     SourceEditing,
     Strikethrough,
     Underline,
@@ -32,6 +33,9 @@ import {
 } from 'ckeditor5';
 import fa from 'ckeditor5/translations/fa.js';
 import 'ckeditor5/ckeditor5.css';
+
+const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+const imageUploadUrl = document.querySelector('meta[name="editor-image-upload-url"]')?.content;
 
 const editorConfig = {
     licenseKey: 'GPL',
@@ -58,7 +62,7 @@ const editorConfig = {
         ImageCaption,
         ImageTextAlternative,
         ImageInsert,
-        SourceEditing,
+        SimpleUploadAdapter,
         SourceEditing,
         Table,
         TableToolbar,
@@ -73,6 +77,14 @@ const editorConfig = {
     },
     translations: [fa],
     placeholder: 'متن خود را اینجا بنویسید…',
+    ...(imageUploadUrl
+        ? {
+              simpleUpload: {
+                  uploadUrl: imageUploadUrl,
+                  headers: csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {},
+              },
+          }
+        : {}),
     toolbar: [
         'undo',
         'redo',

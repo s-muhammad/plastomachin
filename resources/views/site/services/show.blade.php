@@ -2,13 +2,13 @@
 
 @section('content')
     <x-page-hero :title="$service->h1" :breadcrumb="$service->title" :subtitle="$service->excerpt">
-        <x-contact-buttons call-style="outline" />
+        {{-- <x-contact-buttons call-style="outline" /> --}}
     </x-page-hero>
 
     <section class="bg-white py-12 sm:py-16">
         <div class="container-site">
             <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
-                <div class="lg:col-span-8">
+                <div class="min-w-0 lg:col-span-8">
                     <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
                         <img src="{{ $service->image_url }}" alt="{{ $service->title }}" width="1200" height="700" loading="eager" class="aspect-[16/9] w-full object-cover">
                     </div>
@@ -45,7 +45,7 @@
                             </div>
                         </div>
 
-                        <x-contact-buttons class="mt-5" />
+                        {{-- <x-contact-buttons class="mt-5" /> --}}
                     </div>
 
                     @if ($service->faqs->isNotEmpty())

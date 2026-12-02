@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\ContactAnalyticsController;
 use App\Http\Controllers\Site\ContactClickTrackingController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EditorImageController;
 use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SeoPageController;
@@ -48,6 +49,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         Route::resource('posts', PostController::class)->except('show');
         Route::resource('faqs', FaqController::class)->except('show');
+
+        Route::post('/editor/images', [EditorImageController::class, 'store'])->name('editor.images.store');
 
         Route::get('/messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::get('/messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b2949">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="editor-image-upload-url" content="{{ route('admin.editor.images.store') }}">
 
     <title>@yield('title', 'داشبورد') | {{ setting('site_name', 'پلاستو ماشین') }}</title>
 
